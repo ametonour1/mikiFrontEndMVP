@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Miki Mascot Extension",
+  "version": "0.1.0",
+  "description": "A floating mascot for interactive learning",
+  "background": {
+    "service_worker": "background.js"
+  },
+ "content_scripts": [
+  {
+    "matches": ["<all_urls>"],
+    "js": ["content-script.js"],
+    "run_at": "document_end"
+  }
+],
+"permissions": ["scripting", "tabs"],
+"host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": { "48": "icon.png" }
+}
